@@ -1,137 +1,37 @@
-const lessonData = {
-    title: "هوش مصنوعی و شهود انسانی",
-    sentences: [
-        {
-            en: "Artificial intelligence has catalyzed profound transformations across diverse scientific domains in recent years.",
-            fa: "هوش مصنوعی در سال‌های اخیر تحولات عمیقی را در حوزه‌های مختلف علمی کاتالیزور (تسریع) کرده است."
-        },
-        {
-            en: "Despite monumental algorithmic advancements, replicating human intuition remains a fundamental empirical challenge.",
-            fa: "علیرغم پیشرفت‌های عظیم الگوریتمی، بازسازی شهود انسانی همچنان یک چالش تجربی بنیادی باقی مانده است."
-        },
-        {
-            en: "Researchers contend that large language models lack genuine cognitive comprehension of abstract phenomenological concepts.",
-            fa: "پژوهشگران استدلال می‌کنند که مدل‌های زبانی بزرگ فاقد درک شناختی واقعی از مفاهیم انتزاعی پدیدارشناختی هستند."
-        },
-        {
-            en: "Consequently, hybrid intelligence frameworks are emerging to bridge the gap between computational speed and intuitive reasoning.",
-            fa: "در نتیجه، چارچوب‌های هوش مصنوعی ترکیبی برای پر کردن شکاف میان سرعت محاسباتی و استدلال شهودی در حال ظهور هستند."
-        }
-    ],
-    vocabularies: [
-        { word: "Catalyze", meaning: "تسریع کردن، موجب شدن", example: "The policy catalyzed economic growth." },
-        { word: "Monumental", meaning: "عظیم، یادمانی، بسیار بزرگ", example: "A monumental achievement in science." },
-        { word: "Empirical", meaning: "تجربی، مبتنی بر آزمایش", example: "Empirical evidence supports this theory." },
-        { word: "Contend", meaning: "ادعا کردن، بحث کردن", example: "Some experts contend that..." }
-    ],
-    exam: [
-        {
-            id: 1,
-            question: "Hardly ________ the laboratory when the power outage occurred.",
-            options: ["had he entered", "he had entered", "did he entered", "has he entered"],
-            answer: 0,
-            type: "Grammar"
-        },
-        {
-            id: 2,
-            question: "The committee decided to ________ the implementation of the new project due to budget constraints.",
-            options: ["accelerate", "postpone", "terminate", "cultivate"],
-            answer: 1,
-            type: "Vocabulary"
-        }
-    ]
-};
 
-function switchTab(tabId) {
-    document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
-        btn.classList.add('text-gray-400');
-    });
-
-    document.getElementById(`tab-${tabId}`).classList.remove('hidden');
-    const activeBtn = document.getElementById(`btn-${tabId}`);
-    activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
-    activeBtn.classList.remove('text-gray-400');
+const lessons=[{"id": 1, "title": "درس ۱ ـ فناوری، یادگیری و خواب", "desc": "متن تعاملی • واژگان کلیدی • ۴۰ سؤال استاندارد آزمون دکتری (گرامر، واژگان، درک مطلب)", "free": true, "passage": [["Technology has transformed the way scholars gather, evaluate, and share knowledge.", "فناوری شیوه گردآوری، ارزیابی و به‌اشتراک‌گذاری دانش توسط پژوهشگران را دگرگون کرده است."], ["Digital libraries allow researchers to reach sources that were once available only in a few major universities.", "کتابخانه‌های دیجیتال به پژوهشگران اجازه می‌دهند به منابعی دسترسی پیدا کنند که زمانی فقط در چند دانشگاه بزرگ در دسترس بودند."], ["However, the abundance of information does not automatically produce understanding.", "با این حال، فراوانی اطلاعات به‌صورت خودکار فهم و درک ایجاد نمی‌کند."], ["Students must learn to distinguish reliable evidence from opinion, advertisement, or poorly documented claims.", "دانشجویان باید بیاموزند شواهد معتبر را از نظر، تبلیغات یا ادعاهای کم‌مستند تشخیص دهند."], ["Despite these difficulties, online education can widen access when courses are carefully designed.", "با وجود این دشواری‌ها، آموزش آنلاین هنگامی که دوره‌ها با دقت طراحی شوند می‌تواند دسترسی را گسترش دهد."], ["Effective courses usually combine short readings, guided discussion, and frequent feedback.", "دوره‌های مؤثر معمولاً خواندن‌های کوتاه، بحث هدایت‌شده و بازخورد مکرر را ترکیب می‌کنند."], ["Without such support, many learners lose motivation and abandon their studies.", "بدون چنین پشتیبانی، بسیاری از یادگیرندگان انگیزه خود را از دست می‌دهند و تحصیل را رها می‌کنند."], ["Universities therefore face a familiar challenge: they must preserve academic standards while serving a more diverse population.", "بنابراین دانشگاه‌ها با چالشی آشنا روبه‌رو هستند: باید ضمن خدمت به جمعیتی متنوع‌تر، استانداردهای علمی را حفظ کنند."], ["If this balance is achieved, technology may strengthen rather than weaken serious scholarship.", "اگر این تعادل برقرار شود، فناوری ممکن است پژوهش جدی را تضعیف نکند، بلکه تقویت کند."]], "passage2": [["Sleep is not merely a pause in mental activity; it is an active process through which the brain organizes memories.", "خواب صرفاً وقفه‌ای در فعالیت ذهنی نیست؛ فرآیندی فعال است که مغز از طریق آن خاطرات را سازمان‌دهی می‌کند."], ["During deep sleep, information that was weakly encoded during the day becomes more stable.", "در خواب عمیق، اطلاعاتی که در طول روز ضعیف رمزگردانی شده بود پایدارتر می‌شود."], ["Consequently, students who sleep adequately often recall complex material more accurately than those who study all night.", "در نتیجه، دانشجویانی که خواب کافی دارند اغلب مطالب پیچیده را دقیق‌تر از کسانی به یاد می‌آورند که تمام شب مطالعه می‌کنند."], ["Nevertheless, sleep alone cannot replace prior learning, review, and practice.", "با این حال، خواب به‌تنهایی نمی‌تواند جایگزین یادگیری قبلی، مرور و تمرین شود."], ["The most reliable conclusion is modest: rest supports learning, but it does not create knowledge from nothing.", "قابل‌اعتمادترین نتیجه فروتنانه است: استراحت از یادگیری پشتیبانی می‌کند، اما دانش را از هیچ ایجاد نمی‌کند."]], "vocab": [["transform", "تغییر دادن / دگرگون کردن", "trans- = across; form = shape"], ["scholar", "پژوهشگر / دانشمند", "school (Latin schola)"], ["evaluate", "ارزیابی کردن", "e- out + value"], ["abundance", "فراوانی", "abund- = overflow"], ["reliable", "قابل اعتماد", "rely + -able"], ["distinguish", "تشخیص دادن / تمایز قائل شدن", "dis- apart + tingguere"], ["evidence", "شواهد / مدرک", "e- out + videre = see"], ["frequent", "مکرر / پرتکرار", "frequens = crowded"], ["motivation", "انگیزه", "mot- = move"], ["preserve", "حفظ کردن", "pre- before + servare = keep"], ["attrition", "ریزش / کاهش تدریجی", "at- + terere = rub away"], ["scrutiny", "بازرسی دقیق", "scrutari = search"], ["modicum", "مقدار کم / اندک", "modicus = moderate"], ["deleterious", "مضر / زیان‌آور", "Greek deleterios"], ["consolidate", "تثبیت / تحکیم کردن", "con- together + solidus = solid"], ["encode", "رمزگردانی کردن (در حافظه)", "en- + code"], ["adequate", "کافی / بسنده", "ad- to + aequare = make equal"], ["recall", "به یاد آوردن", "re- again + call"], ["abandon", "رها کردن / ترک کردن", "abandoner = give up"], ["diverse", "متنوع", "di- apart + vers"]], "questions": [{"n": 1, "section": "grammar", "q": "Not until the late 1990s .......... significant changes in supervision policies.", "options": ["did universities implement", "universities did implement", "did universities implemented", "were universities implement"], "answer": 0, "explain": "وارونگی بعد از Not until: فاعل و فعل کمکی جابه‌جا می‌شوند و فعل اصلی ساده می‌آید."}, {"n": 2, "section": "grammar", "q": "The committee, together with its advisers, .......... the new regulations yesterday.", "options": ["has approved", "have approved", "approve", "approved"], "answer": 3, "explain": "فاعل اصلی committee مفرد است و قید yesterday گذشته ساده می‌خواهد: approved."}, {"n": 3, "section": "grammar", "q": "If the data had been collected more carefully, the results .......... more reliable.", "options": ["would have been", "are being", "would be", "will be"], "answer": 2, "explain": "جمله شرطی نوع سوم: If + had been ..., would have been."}, {"n": 4, "section": "grammar", "q": "She asked me where .......... .", "options": ["library was be", "the library was", "was the library", "is the library"], "answer": 1, "explain": "در reported question ترتیب جمله خبری است: the library was."}, {"n": 5, "section": "grammar", "q": "Hardly had the lecture begun .......... the lights went out.", "options": ["when", "than", "then", "that"], "answer": 0, "explain": "Hardly ... when ساختار جفت درست است."}, {"n": 6, "section": "grammar", "q": "Neither the students nor their teacher .......... in the classroom.", "options": ["were", "have been", "are", "was"], "answer": 3, "explain": "در neither...nor فاعل نزدیک‌تر (teacher) مفرد است: was."}, {"n": 7, "section": "grammar", "q": "The book .......... by a famous historian five years ago.", "options": ["has written", "writes", "was written", "wrote"], "answer": 2, "explain": "مجهول گذشته ساده: was written."}, {"n": 8, "section": "grammar", "q": "It is essential that every applicant .......... a complete application.", "options": ["submitted", "submits", "submit", "is submitting"], "answer": 1, "explain": "بعد از essential that، فعل به صورت مصدر ساده (subjunctive) می‌آید: submit."}, {"n": 9, "section": "grammar", "q": ".......... , the committee postponed its decision.", "options": ["After reviewing all the evidence", "After reviewed all the evidence", "Because reviewing", "Although reviewed"], "answer": 0, "explain": "بعد از حرف اضافه After، gerund لازم است: reviewing."}, {"n": 10, "section": "grammar", "q": "Not only .......... the problem, but he also proposed a solution.", "options": ["did he solve", "he did solve", "solves he", "he solved"], "answer": 3, "explain": "Not only در ابتدای جمله وارونگی می‌خواهد: did he solve."}, {"n": 11, "section": "grammar", "q": "The scientist to .......... the prize was awarded worked for years in isolation.", "options": ["which", "what", "who", "whom"], "answer": 2, "explain": "بعد از حرف اضافه to، ضمیر مفعولی whom می‌آید."}, {"n": 12, "section": "grammar", "q": "By the time the results are published, the researchers .......... the experiment three times.", "options": ["are repeating", "will have repeated", "will repeat", "repeat"], "answer": 1, "explain": "آینده کامل برای کاری که تا زمان آینده مشخص تمام شده است."}, {"n": 13, "section": "grammar", "q": "The more carefully you read, .......... you will understand.", "options": ["the better", "better", "the best", "more better"], "answer": 0, "explain": "ساختار correlative: the more ..., the better ..."}, {"n": 14, "section": "grammar", "q": "He made us .......... the whole report again.", "options": ["rewriting", "rewritten", "to rewriting", "rewrite"], "answer": 3, "explain": "make + object + bare infinitive: make us rewrite."}, {"n": 15, "section": "grammar", "q": ".......... he studied hard, he failed to pass the difficult examination.", "options": ["So that", "Unless", "Though", "Because"], "answer": 2, "explain": "رابطه تضاد بین تلاش و نتیجه: Though."}, {"n": 16, "section": "vocab", "q": "The word “abundance” is closest in meaning to .......... .", "options": ["a careful examination", "a large quantity", "a short period", "a sudden failure"], "answer": 1, "explain": "abundance = فراوانی، مقدار زیاد."}, {"n": 17, "section": "vocab", "q": "“Reliable evidence” means evidence that can be .......... .", "options": ["trusted", "ignored", "hidden", "invented"], "answer": 0, "explain": "reliable = قابل اعتماد."}, {"n": 18, "section": "vocab", "q": "The word “distinguish” is closest in meaning to .......... .", "options": ["destroy completely", "repeat slowly", "hide carefully", "recognize a difference"], "answer": 3, "explain": "distinguish = تمایز قائل شدن / تشخیص دادن."}, {"n": 19, "section": "vocab", "q": "“Frequent feedback” is feedback given .......... .", "options": ["in secret", "without reason", "often", "once only"], "answer": 2, "explain": "frequent = مکرر."}, {"n": 20, "section": "vocab", "q": "The word “preserve” is closest in meaning to .......... .", "options": ["use quickly", "keep safe", "give away", "break apart"], "answer": 1, "explain": "preserve = حفظ کردن."}, {"n": 21, "section": "vocab", "q": "“Attrition” most often refers to .......... .", "options": ["gradual wearing away or loss", "sudden victory", "careful measurement", "public celebration"], "answer": 0, "explain": "attrition = ریزش تدریجی."}, {"n": 22, "section": "vocab", "q": "Under close .......... , the claim collapsed.", "options": ["modicum", "discretion", "shame", "scrutiny"], "answer": 3, "explain": "under close scrutiny = زیر بازرسی دقیق."}, {"n": 23, "section": "vocab", "q": "A .......... of truth remained in his statement.", "options": ["attrition", "deleterious", "modicum", "scrutiny"], "answer": 2, "explain": "modicum = مقدار اندک."}, {"n": 24, "section": "vocab", "q": "Smoking has a .......... effect on health.", "options": ["diverse", "deleterious", "frequent", "reliable"], "answer": 1, "explain": "deleterious = مضر."}, {"n": 25, "section": "vocab", "q": "Sleep helps the brain .......... memories.", "options": ["consolidate", "abandon", "encode", "endeavour"], "answer": 0, "explain": "consolidate = تثبیت کردن خاطرات در خواب."}, {"n": 26, "section": "vocab", "q": "The word “adequate” is closest in meaning to .......... .", "options": ["extremely large", "very different", "almost impossible", "enough for a purpose"], "answer": 3, "explain": "adequate = کافی برای هدف."}, {"n": 27, "section": "vocab", "q": "After a week, she could .......... the main argument easily.", "options": ["preserve", "scrutinize", "recall", "abandon"], "answer": 2, "explain": "recall = به یاد آوردن."}, {"n": 28, "section": "vocab", "q": "He was forced to .......... his plan because of lack of funds.", "options": ["evaluate", "abandon", "preserve", "consolidate"], "answer": 1, "explain": "abandon = رها کردن."}, {"n": 29, "section": "vocab", "q": "The population of the city is very .......... .", "options": ["diverse", "reliable", "frequent", "adequate"], "answer": 0, "explain": "diverse = متنوع."}, {"n": 30, "section": "vocab", "q": "Researchers must .......... the quality of each source.", "options": ["abandon", "recall", "encode", "evaluate"], "answer": 3, "explain": "evaluate = ارزیابی کردن."}, {"n": 31, "section": "reading", "q": "According to the passage, digital libraries mainly help researchers by .......... .", "options": ["replacing teachers completely", "making every claim reliable", "giving access to sources once limited to a few universities", "removing the need to read carefully"], "answer": 2, "explain": "پاراگراف دوم: دسترسی به منابعی که زمانی محدود به چند دانشگاه بود."}, {"n": 32, "section": "reading", "q": "The passage suggests that abundant information .......... .", "options": ["eliminates the need for teachers", "does not automatically create understanding", "always improves learning", "is the same as knowledge"], "answer": 1, "explain": "پاراگراف سوم."}, {"n": 33, "section": "reading", "q": "Students must learn to distinguish .......... .", "options": ["reliable evidence from opinion and poorly documented claims", "advertisements from books only", "old sources from new sources", "teachers from researchers"], "answer": 0, "explain": "پاراگراف چهارم."}, {"n": 34, "section": "reading", "q": "According to the author, online education works best when .......... .", "options": ["students study alone without guidance", "there are no academic standards", "all information is free", "courses are carefully designed with support and feedback"], "answer": 3, "explain": "پاراگراف پنجم و ششم."}, {"n": 35, "section": "reading", "q": "The main idea of the first passage is that .......... .", "options": ["students no longer need evidence", "online learning always fails", "technology can strengthen scholarship if standards and guidance are preserved", "technology has made universities unnecessary"], "answer": 2, "explain": "جمع‌بندی پاراگراف پایانی."}, {"n": 36, "section": "reading", "q": "According to the second passage, deep sleep helps because it .......... .", "options": ["prevents all forgetting", "makes weakly encoded information more stable", "creates knowledge from nothing", "replaces prior learning"], "answer": 1, "explain": "پاراگراف دوم متن دوم."}, {"n": 37, "section": "reading", "q": "The word “it” in “rest supports learning, but it does not create knowledge” refers to .......... .", "options": ["rest (sleep)", "knowledge", "learning", "nothing"], "answer": 0, "explain": "ضمیر it به rest برمی‌گردد."}, {"n": 38, "section": "reading", "q": "The author’s conclusion about sleep is best described as .......... .", "options": ["extreme", "negative", "enthusiastic", "modest"], "answer": 3, "explain": "نتیجه."}, {"n": 39, "section": "reading", "q": "Which statement is TRUE according to the passages?", "options": ["Sleep alone can replace practice.", "Abundant information guarantees understanding.", "Students who sleep adequately may recall complex material more accurately.", "Studying all night is always better than sleeping."], "answer": 2, "explain": "پاراگراف سوم متن دوم."}, {"n": 40, "section": "reading", "q": "The two passages share the idea that .......... .", "options": ["memory depends only on age", "a helpful factor (technology / sleep) supports learning but does not replace effort", "technology causes sleep problems", "universities should be closed"], "answer": 1, "explain": "هر دو متن: عامل کمکی جای تلاش و طراحی درست را نمی‌گیرد."}]}, {"id": 2, "title": "درس 2 ـ واژگان و درک مطلب", "desc": "به‌زودی ـ پس از تأیید قالب درس ۱", "free": false, "passage": [], "passage2": [], "vocab": [], "questions": []}, {"id": 3, "title": "درس 3 ـ واژگان و درک مطلب", "desc": "به‌زودی ـ پس از تأیید قالب درس ۱", "free": false, "passage": [], "passage2": [], "vocab": [], "questions": []}, {"id": 4, "title": "درس 4 ـ واژگان و درک مطلب", "desc": "به‌زودی ـ پس از تأیید قالب درس ۱", "free": false, "passage": [], "passage2": [], "vocab": [], "questions": []}, {"id": 5, "title": "درس 5 ـ واژگان و درک مطلب", "desc": "به‌زودی ـ پس از تأیید قالب درس ۱", "free": false, "passage": [], "passage2": [], "vocab": [], "questions": []}, {"id": 6, "title": "درس 6 ـ واژگان و درک مطلب", "desc": "به‌زودی ـ پس از تأیید قالب درس ۱", "free": false, "passage": [], "passage2": [], "vocab": [], "questions": []}, {"id": 7, "title": "درس 7 ـ واژگان و درک مطلب", "desc": "به‌زودی ـ پس از تأیید قالب درس ۱", "free": false, "passage": [], "passage2": [], "vocab": [], "questions": []}, {"id": 8, "title": "درس 8 ـ واژگان و درک مطلب", "desc": "به‌زودی ـ پس از تأیید قالب درس ۱", "free": false, "passage": [], "passage2": [], "vocab": [], "questions": []}, {"id": 9, "title": "درس 9 ـ واژگان و درک مطلب", "desc": "به‌زودی ـ پس از تأیید قالب درس ۱", "free": false, "passage": [], "passage2": [], "vocab": [], "questions": []}, {"id": 10, "title": "درس 10 ـ واژگان و درک مطلب", "desc": "به‌زودی ـ پس از تأیید قالب درس ۱", "free": false, "passage": [], "passage2": [], "vocab": [], "questions": []}, {"id": 11, "title": "درس 11 ـ واژگان و درک مطلب", "desc": "به‌زودی ـ پس از تأیید قالب درس ۱", "free": false, "passage": [], "passage2": [], "vocab": [], "questions": []}, {"id": 12, "title": "درس 12 ـ واژگان و درک مطلب", "desc": "به‌زودی ـ پس از تأیید قالب درس ۱", "free": false, "passage": [], "passage2": [], "vocab": [], "questions": []}, {"id": 13, "title": "درس 13 ـ واژگان و درک مطلب", "desc": "به‌زودی ـ پس از تأیید قالب درس ۱", "free": false, "passage": [], "passage2": [], "vocab": [], "questions": []}, {"id": 14, "title": "درس 14 ـ واژگان و درک مطلب", "desc": "به‌زودی ـ پس از تأیید قالب درس ۱", "free": false, "passage": [], "passage2": [], "vocab": [], "questions": []}, {"id": 15, "title": "درس 15 ـ واژگان و درک مطلب", "desc": "به‌زودی ـ پس از تأیید قالب درس ۱", "free": false, "passage": [], "passage2": [], "vocab": [], "questions": []}, {"id": 16, "title": "درس 16 ـ واژگان و درک مطلب", "desc": "به‌زودی ـ پس از تأیید قالب درس ۱", "free": false, "passage": [], "passage2": [], "vocab": [], "questions": []}, {"id": 17, "title": "درس 17 ـ واژگان و درک مطلب", "desc": "به‌زودی ـ پس از تأیید قالب درس ۱", "free": false, "passage": [], "passage2": [], "vocab": [], "questions": []}, {"id": 18, "title": "درس 18 ـ واژگان و درک مطلب", "desc": "به‌زودی ـ پس از تأیید قالب درس ۱", "free": false, "passage": [], "passage2": [], "vocab": [], "questions": []}, {"id": 19, "title": "درس 19 ـ واژگان و درک مطلب", "desc": "به‌زودی ـ پس از تأیید قالب درس ۱", "free": false, "passage": [], "passage2": [], "vocab": [], "questions": []}, {"id": 20, "title": "درس 20 ـ واژگان و درک مطلب", "desc": "به‌زودی ـ پس از تأیید قالب درس ۱", "free": false, "passage": [], "passage2": [], "vocab": [], "questions": []}];
+const app=document.querySelector('#app');let view='lessons';
+const user=()=>JSON.parse(localStorage.getItem('phdUser')||'null');
+function toast(t){const e=document.querySelector('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600)}
+function isPremium(){return user()?.premium}
+function speak(txt){if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(txt);u.lang='en-US';speechSynthesis.speak(u)}else toast('پخش صدا در این مرورگر نیست')}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function render(){document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.view===view));if(view==='lessons')lessonsView();if(view==='profile')profileView();if(view==='quiz'){view='lessons';openLesson(1);setTimeout(()=>document.querySelector('#quizSec')?.scrollIntoView({behavior:'smooth'}),50)}}
+function lessonsView(){const done=JSON.parse(localStorage.getItem('doneLessons')||'[]');app.innerHTML=`<section class="hero"><h2>هر روز یک قدم جلوتر ✨</h2><p>درس ۱ کامل است: متن تعاملی، ۲۰ واژه و آزمون ۴۰ سؤالی استاندارد دکتری.</p><div class="progress"><i style="width:${Math.max(5,done.length/20*100)}%"></i></div></section><div class="section-head"><h3>مسیر یادگیری</h3><span>${done.length} از ۲۰ درس</span></div><div class="lesson-grid">${lessons.map(l=>`<article class="lesson-card ${!l.free&&!isPremium()?'locked':''}" data-id="${l.id}"><span class="lesson-num">درس ${l.id}</span>${!l.free&&!isPremium()?'<span class="lock">🔒</span>':''}<h4>${esc(l.title)}</h4><p>${esc(l.desc)}</p>${l.id===1?'<span class="badge-free en" dir="ltr">40 Questions • Free</span>':''}</article>`).join('')}</div>`;document.querySelectorAll('.lesson-card').forEach(e=>e.onclick=()=>openLesson(+e.dataset.id))}
+function sentHTML(s,i){return `<div class="sentence" data-i="${i}"><span class="qnum">${i+1}</span><button class="speak" aria-label="پخش">🔊</button><div class="en" dir="ltr">${esc(s[0])}</div><div class="fa" dir="rtl">${esc(s[1])}</div></div>`}
+function openLesson(id){const l=lessons.find(x=>x.id===id);if(!l.free&&!isPremium()){registerView();return}
+ const secName={grammar:'بخش A ـ گرامر (سؤال ۱ تا ۱۵)',vocab:'بخش B ـ واژگان (سؤال ۱۶ تا ۳۰)',reading:'بخش C ـ درک مطلب (سؤال ۳۱ تا ۴۰)'};
+ let quizHTML='',lastSec='';
+ l.questions.forEach(q=>{if(q.section!==lastSec){quizHTML+=`<h3 class="quiz-sec fa">${secName[q.section]}</h3>`;lastSec=q.section}
+  quizHTML+=`<article class="qcard" data-q="${q.n}"><span class="qnum">${q.n}</span><div class="qbody"><p class="en qtext" dir="ltr">${esc(q.q)}</p><div class="opts">${q.options.map((o,i)=>`<button class="opt en" dir="ltr" data-q="${q.n}" data-i="${i}"><b>${'ABCD'[i]}</b><span>${esc(o)}</span></button>`).join('')}</div><p class="explain fa" dir="rtl" hidden></p></div></article>`});
+ app.innerHTML=`<section class="lesson-view"><button class="back fa" id="back">→ بازگشت به درس‌ها</button>
+ <h2 class="lesson-title fa" dir="rtl">${esc(l.title)}</h2><p class="lesson-sub fa" dir="rtl">روی هر جمله بزنید: ترجمه فارسی (نمایش) و تلفظ انگلیسی (پخش) فعال می‌شود. متن انگلیسی چپ‌چین و فارسی راست‌چین است.</p>
+ <h3 class="sec-title fa" dir="rtl">📖 متن ۱ ـ فناوری و یادگیری</h3>${l.passage.map(sentHTML).join('')}
+ <h3 class="sec-title fa" dir="rtl">📖 متن ۲ ـ خواب و حافظه</h3>${l.passage2.map(sentHTML).join('')}
+ <h3 class="sec-title fa" dir="rtl">🔤 واژگان کلیدی درس ۱</h3><div class="vocab-list">${l.vocab.map(v=>`<div class="vocab-row"><span class="en" dir="ltr">${esc(v[0])}</span><span class="fa" dir="rtl">${esc(v[1])}</span><small class="en root" dir="ltr">${esc(v[2])}</small></div>`).join('')}</div>
+ <div id="quizSec"><div class="section-head"><h3 class="fa" dir="rtl">✍️ خودآزمایی ـ ۴۰ سؤال</h3><span id="score">۰ از ۴۰</span></div><p class="lesson-sub fa" dir="rtl">شماره سؤال سمت راست، متن سؤال و گزینه‌ها چپ‌چین. با انتخاب هر گزینه پاسخ درست و توضیح فارسی نمایش داده می‌شود.</p>${quizHTML}</div>
+ <button class="primary" id="finish">تکمیل درس و ثبت نتیجه</button></section>`;
+ document.querySelector('#back').onclick=()=>{view='lessons';render()};
+ document.querySelectorAll('.sentence').forEach(e=>e.onclick=()=>{e.classList.toggle('active');const all=l.passage.concat(l.passage2);const idx=+e.dataset.i;const el=[...document.querySelectorAll('.sentence')].indexOf(e);speak(all[el][0])});
+ let answered={},score=0;
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const n=+b.dataset.q,i=+b.dataset.i,q=l.questions[n-1];if(answered[n])return;answered[n]=true;const card=b.closest('.qcard');card.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===q.answer)x.classList.add('correct');if(x===b&&i!==q.answer)x.classList.add('wrong')});const ex=card.querySelector('.explain');ex.hidden=false;ex.innerHTML=(i===q.answer?'✅ پاسخ درست است. ':'❌ پاسخ درست گزینه <b class="en" dir="ltr">'+'ABCD'[q.answer]+': '+esc(q.options[q.answer])+'</b><br>')+esc(q.explain);if(i===q.answer)score++;document.querySelector('#score').textContent=score+' از ۴۰ پاسخ داده‌شده: '+Object.keys(answered).length});
+ document.querySelector('#finish').onclick=()=>{if(Object.keys(answered).length<40){toast('ابتدا هر ۴۰ سؤال را پاسخ دهید ('+Object.keys(answered).length+'/40)');document.querySelector('#quizSec').scrollIntoView({behavior:'smooth'});return}let d=JSON.parse(localStorage.getItem('doneLessons')||'[]');if(!d.includes(id))d.push(id);localStorage.setItem('doneLessons',JSON.stringify(d));localStorage.setItem('lesson1Score',score);toast('آفرین! نتیجه شما: '+score+' از ۴۰ 🎉')};
+ window.scrollTo(0,0);
 }
-
-function renderLesson() {
-    // رندر جملات ریدینگ
-    const container = document.getElementById('sentences-container');
-    container.innerHTML = lessonData.sentences.map((item, index) => `
-        <div onclick="playSentence(${index})" class="sentence-card bg-gray-900/80 border border-gray-700 p-5 rounded-2xl shadow-md" id="sentence-${index}">
-            <p class="text-lg font-semibold text-gray-100 mb-2">${item.en}</p>
-            <p class="text-sm text-indigo-300 font-light hidden" id="fa-${index}"><i class="fas fa-language ml-1"></i> ${item.fa}</p>
-        </div>
-    `).join('');
-
-    // رندر واژگان
-    const vocabContainer = document.getElementById('vocab-container');
-    vocabContainer.innerHTML = lessonData.vocabularies.map(v => `
-        <div class="bg-gray-900/80 border border-gray-700 p-4 rounded-2xl">
-            <div class="flex justify-between items-center mb-1">
-                <span class="font-bold text-indigo-400 text-lg">${v.word}</span>
-            </div>
-            <p class="text-sm text-white mb-2">${v.meaning}</p>
-            <p class="text-xs text-gray-400 italic">مثال: ${v.example}</p>
-        </div>
-    `).join('');
-
-    // رندر نمونه سوالات آزمون
-    const examContainer = document.getElementById('exam-questions-container');
-    examContainer.innerHTML = lessonData.exam.map((q, qIdx) => `
-        <div class="bg-gray-900/80 border border-gray-700 p-5 rounded-2xl">
-            <span class="text-xs font-bold text-indigo-400 bg-indigo-950 px-3 py-1 rounded-full border border-indigo-800">${q.type}</span>
-            <p class="text-base font-semibold text-white mt-3 mb-4">${qIdx + 1}. ${q.question}</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                ${q.options.map((opt, oIdx) => `
-                    <label class="flex items-center space-x-3 space-x-reverse bg-gray-800/60 p-3 rounded-xl border border-gray-700 hover:border-indigo-500 cursor-pointer transition-all">
-                        <input type="radio" name="q-${q.id}" value="${oIdx}" class="text-indigo-600 focus:ring-indigo-500">
-                        <span class="text-sm text-gray-200">${opt}</span>
-                    </label>
-                `).join('')}
-            </div>
-        </div>
-    `).join('');
-}
-
-function playSentence(index) {
-    // پاک کردن استایل فعال قبلی
-    document.querySelectorAll('.sentence-card').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('[id^="fa-"]').forEach(el => el.classList.add('hidden'));
-
-    // فعال کردن کارت جاری
-    document.getElementById(`sentence-${index}`).classList.add('active');
-    document.getElementById(`fa-${index}`).classList.remove('hidden');
-
-    // پخش صوتی طبیعی با Web Speech API
-    const text = lessonData.sentences[index].en;
-    if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'en-US';
-        utterance.rate = 0.9; // سرعت استاندارد و ملایم یادگیری
-        window.speechSynthesis.speak(utterance);
-    }
-}
-
-function submitExam() {
-    let score = 0;
-    lessonData.exam.forEach(q => {
-        const selected = document.querySelector(`input[name="q-${q.id}"]:checked`);
-        if (selected && parseInt(selected.value) === q.answer) {
-            score++;
-        }
-    });
-
-    const resultBox = document.getElementById('exam-result-box');
-    resultBox.classList.remove('hidden');
-    resultBox.innerHTML = `
-        <h3 class="text-2xl font-black text-white mb-2">کارنامه آزمون</h3>
-        <p class="text-lg text-indigo-400 font-bold mb-1">تعداد پاسخ‌های درست: ${score} از ${lessonData.exam.length}</p>
-        <p class="text-sm text-gray-300">درصد عملکرد شما: ${(score / lessonData.exam.length) * 100}%</p>
-    `;
-    resultBox.scrollIntoView({ behavior: 'smooth' });
-}
-
-window.onload = renderLesson;
+function registerView(){app.innerHTML=`<div class="card"><h2 class="fa" dir="rtl">باز کردن همه درس‌ها</h2><p class="lesson-sub fa" dir="rtl">با ثبت شماره موبایل، حساب آزمایشی بسازید. (پرداخت واقعی در این نسخه فعال نیست.)</p><label class="fa" dir="rtl">شماره موبایل</label><input id="phone" inputmode="tel" placeholder="0912xxxxxxx" maxlength="11"><button class="primary" id="reg">ادامه</button></div>`;document.querySelector('#reg').onclick=()=>{const p=document.querySelector('#phone').value.trim();if(!/^09\d{9}$/.test(p)){toast('شماره موبایل معتبر وارد کنید');return}localStorage.setItem('phdUser',JSON.stringify({phone:p,premium:false}));toast('حساب ساخته شد؛ حالا اشتراک را فعال کنید');setTimeout(profileView,500)}}
+function profileView(){const u=user();app.innerHTML=u?`<div class="card"><div class="profile-head"><div class="avatar">👤</div><div><h2 style="margin:0">پروفایل من</h2><p class="lesson-sub" style="margin:3px 0">${u.phone}</p></div></div><div class="stat-row"><div class="stat"><b>${JSON.parse(localStorage.getItem('doneLessons')||'[]').length}</b><small>درس تکمیل‌شده</small></div><div class="stat"><b>${localStorage.getItem('lesson1Score')??'—'}</b><small>نمره درس ۱ از ۴۰</small></div><div class="stat"><b>${u.premium?'فعال':'رایگان'}</b><small>وضعیت اشتراک</small></div></div></div>${u.premium?'<div class="card"><b>اشتراک پرمیوم فعال است 🎉</b></div>':'<div class="card"><h3>اشتراک پرمیوم</h3><p class="lesson-sub">دسترسی به درس‌های ۲ تا ۲۰ پس از آماده‌سازی هر درس.</p><button class="primary" id="buy">خرید آزمایشی اشتراک — ۹۹٬۰۰۰ تومان</button></div>'}<button class="secondary" id="logout">خروج از حساب</button>`:`<div class="card"><h2>پروفایل</h2><p class="lesson-sub">درس ۱ رایگان است. برای درس‌های بعدی شماره موبایل ثبت کنید.</p><button class="primary" id="goReg">ثبت شماره موبایل</button></div>`;document.querySelector('#buy')?.addEventListener('click',()=>{const x=user();x.premium=true;localStorage.setItem('phdUser',JSON.stringify(x));toast('اشتراک آزمایشی فعال شد 🎉');setTimeout(profileView,500)});document.querySelector('#goReg')?.addEventListener('click',registerView);document.querySelector('#logout')?.addEventListener('click',()=>{localStorage.removeItem('phdUser');profileView()})}
+document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
+document.querySelector('#themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('dark',document.body.classList.contains('dark'))};
+if(localStorage.getItem('dark')==='true')document.body.classList.add('dark');
+if('serviceWorker'in navigator)navigator.serviceWorker.register('service-worker.js').catch(()=>{});
+render();
