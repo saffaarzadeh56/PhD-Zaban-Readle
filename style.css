@@ -26,3 +26,7 @@
 .vocab-row{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
 .vocab-row .root{grid-column:1/-1;color:var(--muted);font-size:12px}
 .badge-free{display:inline-block;margin-top:8px;background:var(--primary);color:#fff;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700}
+.lesson-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.big-btn{padding:14px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);font-weight:700;cursor:pointer}
+.big-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+@media(max-width:520px){.lesson-btns{grid-template-columns:1fr}}
