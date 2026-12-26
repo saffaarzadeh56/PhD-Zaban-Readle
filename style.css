@@ -30,3 +30,10 @@
 .big-btn{padding:14px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);font-weight:700;cursor:pointer}
 .big-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
 @media(max-width:520px){.lesson-btns{grid-template-columns:1fr}}
+.passage-wrap{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0 16px;box-shadow:var(--shadow)}
+.passage-text{text-align:left;line-height:2;font-size:17px;margin:10px 0 0}
+.passage-text .sent{cursor:pointer;border-radius:6px;padding:2px 1px}
+.passage-text .sent:hover{background:#6558f522}
+.passage-text .sent.show{background:#6558f51c}
+.fa-note{display:block;text-align:right;direction:rtl;font-size:14px;line-height:1.9;color:var(--muted);border-right:3px solid var(--primary);padding:2px 10px;margin:4px 0 8px;background:#6558f50d;border-radius:6px}
+.toggle-tr{border:1px solid var(--primary);color:var(--primary);background:transparent;border-radius:999px;padding:7px 16px;font-weight:700;cursor:pointer;font-family:inherit}
